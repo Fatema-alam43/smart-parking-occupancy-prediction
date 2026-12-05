@@ -1,0 +1,111 @@
+{
+  "rows": 132480,
+  "start": "2019-06-01T00:00:00+10:00",
+  "end": "2019-08-31T23:45:00+10:00",
+  "slots_per_zone": 8832,
+  "missing_slots_per_zone": {
+    "Banks": 0,
+    "Princes Theatre": 0,
+    "Titles": 0,
+    "County": 0,
+    "Supreme": 0,
+    "Magistrates": 0,
+    "Hyatt": 0,
+    "Hardware": 0,
+    "Library": 0,
+    "Mint": 0,
+    "Rialto": 0,
+    "Windsor": 0,
+    "Twin Towers": 0,
+    "Family": 0,
+    "McKillop": 0
+  },
+  "out_of_range_rates": 0,
+  "duplicate_keys": 0,
+  "missing_weather_rows": 0,
+  "holiday_dates": [
+    "2019-06-10"
+  ],
+  "raw_rows": 4992608,
+  "valid_unique_events": 4929300,
+  "valid_occupied_events": 2727171,
+  "raw_bytes": 79409875,
+  "clean_bytes": 351878,
+  "zones": [
+    {
+      "zone": "Banks",
+      "occupied_events": 315188,
+      "capacity": 34
+    },
+    {
+      "zone": "Princes Theatre",
+      "occupied_events": 302387,
+      "capacity": 140
+    },
+    {
+      "zone": "Titles",
+      "occupied_events": 270758,
+      "capacity": 150
+    },
+    {
+      "zone": "County",
+      "occupied_events": 240329,
+      "capacity": 70
+    },
+    {
+      "zone": "Supreme",
+      "occupied_events": 236261,
+      "capacity": 107
+    },
+    {
+      "zone": "Magistrates",
+      "occupied_events": 189569,
+      "capacity": 108
+    },
+    {
+      "zone": "Hyatt",
+      "occupied_events": 168282,
+      "capacity": 65
+    },
+    {
+      "zone": "Hardware",
+      "occupied_events": 166163,
+      "capacity": 65
+    },
+    {
+      "zone": "Library",
+      "occupied_events": 150102,
+      "capacity": 64
+    },
+    {
+      "zone": "Mint",
+      "occupied_events": 141629,
+      "capacity": 94
+    },
+    {
+      "zone": "Rialto",
+      "occupied_events": 123637,
+      "capacity": 42
+    },
+    {
+      "zone": "Windsor",
+      "occupied_events": 116937,
+      "capacity": 44
+    },
+    {
+      "zone": "Twin Towers",
+      "occupied_events": 111331,
+      "capacity": 46
+    },
+    {
+      "zone": "Family",
+      "occupied_events": 99672,
+      "capacity": 48
+    },
+    {
+      "zone": "McKillop",
+      "occupied_events": 94926,
+      "capacity": 44
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+duckdb==2.0.1
+holidays==0.109
+pandas==2.2.3
+pyarrow==26.0.1
