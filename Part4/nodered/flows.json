@@ -1,0 +1,149 @@
+[
+  {
+    "id": "sp_tab",
+    "type": "tab",
+    "label": "Smart Parking pipeline",
+    "disabled": false,
+    "info": "Kafka -> validate -> InfluxDB (measurement: occupancy). Rejected readings go to measurement: rejected."
+  },
+  {
+    "id": "sp_note",
+    "type": "comment",
+    "z": "sp_tab",
+    "name": "Kafka topic parking-occupancy -> check each reading -> InfluxDB",
+    "info": "Valid readings: measurement occupancy (tag zone). Rejected readings: measurement rejected (tags zone, reason). Latency = nodered_at_ms - sent_at_ms.",
+    "x": 330,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "sp_kafka",
+    "type": "function",
+    "z": "sp_tab",
+    "name": "Kafka consumer",
+    "func": "return null;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "// Runs once when the flow starts: connect to Kafka and push every message out of this node.\nconst { Kafka, logLevel } = kafkajs;\nconst broker = env.get(\"KAFKA_BROKER\") || \"kafka:29092\";\nconst topic = env.get(\"KAFKA_TOPIC\") || \"parking-occupancy\";\nconst kafka = new Kafka({ clientId: \"nodered\", brokers: [broker], logLevel: logLevel.WARN });\nconst consumer = kafka.consumer({ groupId: \"nodered-occupancy\" });\ncontext.set(\"consumer\", consumer);\ncontext.set(\"stopping\", false);\n\n(async () => {\n    // Kafka or the topic may not exist yet: keep retrying every 5 s.\n    while (!context.get(\"stopping\")) {\n        try {\n            node.status({ fill: \"yellow\", shape: \"ring\", text: \"connecting to \" + broker });\n            await consumer.connect();\n            await consumer.subscribe({ topic: topic, fromBeginning: true });\n            await consumer.run({\n                eachMessage: async ({ partition, message }) => {\n                    node.send({\n                        payload: message.value.toString(),\n                        key: message.key ? message.key.toString() : null,\n                        partition: partition,\n                        offset: message.offset,\n                        received_at_ms: Date.now()\n                    });\n                }\n            });\n            node.status({ fill: \"green\", shape: \"dot\", text: \"consuming \" + topic });\n            return;\n        } catch (err) {\n            node.warn(\"Kafka not ready (\" + err.message + \"), retrying in 5 s\");\n            try { await consumer.disconnect(); } catch (e) { /* ignore */ }\n            await new Promise(r => setTimeout(r, 5000));\n        }\n    }\n})();\n",
+    "finalize": "context.set(\"stopping\", true);\nconst consumer = context.get(\"consumer\");\nif (consumer) { consumer.disconnect().catch(() => {}); }\n",
+    "libs": [
+      {
+        "var": "kafkajs",
+        "module": "kafkajs"
+      }
+    ],
+    "x": 140,
+    "y": 120,
+    "wires": [
+      [
+        "sp_validate"
+      ]
+    ]
+  },
+  {
+    "id": "sp_validate",
+    "type": "function",
+    "z": "sp_tab",
+    "name": "Validate reading",
+    "func": "// Check each reading. Output 1 = valid, output 2 = rejected (with a reason).\nlet m;\ntry {\n    m = JSON.parse(msg.payload);\n} catch (e) {\n    msg.reason = \"not_json\";\n    return [null, msg];\n}\nconst reasons = [];\nfor (const f of [\"timestamp\", \"zone\", \"occupied\", \"capacity\", \"occupancy_rate\", \"sent_at_ms\"]) {\n    if (m[f] === undefined || m[f] === null || m[f] === \"\") reasons.push(\"missing_\" + f);\n}\nconst tMs = Date.parse(m.timestamp);\nif (isNaN(tMs)) reasons.push(\"bad_timestamp\");\nif (typeof m.occupancy_rate !== \"number\" || m.occupancy_rate < 0 || m.occupancy_rate > 1) reasons.push(\"rate_out_of_range\");\nif (typeof m.occupied === \"number\" && typeof m.capacity === \"number\" && m.occupied > m.capacity) reasons.push(\"occupied_over_capacity\");\n\n// \"Time not in the past\": a reading must be newer than the last one seen for that zone.\n// Older or equal times mean a late or duplicate message (for example after a Kafka restart).\nif (reasons.length === 0) {\n    const last = flow.get(\"last_ts\") || {};\n    if (last[m.zone] !== undefined && tMs <= last[m.zone]) {\n        reasons.push(\"late_or_duplicate\");\n    } else {\n        last[m.zone] = tMs;\n        flow.set(\"last_ts\", last);\n    }\n}\nconst counts = flow.get(\"counts\") || { valid: 0, rejected: 0 };\nmsg.reading = m;\nmsg.time_ms = tMs;\nif (reasons.length > 0) {\n    counts.rejected += 1;\n    flow.set(\"counts\", counts);\n    msg.reason = reasons.join(\"|\");\n    node.status({ fill: \"red\", shape: \"dot\", text: \"valid \" + counts.valid + \" / rejected \" + counts.rejected });\n    return [null, msg];\n}\ncounts.valid += 1;\nflow.set(\"counts\", counts);\nif (counts.valid % 15 === 0) node.status({ fill: \"green\", shape: \"dot\", text: \"valid \" + counts.valid + \" / rejected \" + counts.rejected });\nreturn [msg, null];\n",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "outputLabels": [
+      "valid",
+      "rejected"
+    ],
+    "x": 350,
+    "y": 120,
+    "wires": [
+      [
+        "sp_influx_line"
+      ],
+      [
+        "sp_influx_line",
+        "sp_debug_rejected"
+      ]
+    ]
+  },
+  {
+    "id": "sp_influx_line",
+    "type": "function",
+    "z": "sp_tab",
+    "name": "To InfluxDB line",
+    "func": "// Build one InfluxDB line-protocol record and the HTTP request for the write API.\nconst esc = s => String(s).replace(/\\\\/g, \"\\\\\\\\\").replace(/ /g, \"\\\\ \").replace(/,/g, \"\\\\,\").replace(/=/g, \"\\\\=\");\nconst r = msg.reading || {};\nconst now = Date.now();\nlet line;\nif (msg.reason) {\n    // Rejected reading: keep a record for the data-quality panel (Part 6).\n    line = \"rejected,zone=\" + esc(r.zone || \"unknown\") + \",reason=\" + esc(msg.reason) +\n        \" count=1i,nodered_at_ms=\" + now + \"i \" + (isNaN(msg.time_ms) || msg.time_ms === undefined ? now : msg.time_ms);\n} else {\n    const f = [\n        \"occupancy_rate=\" + Number(r.occupancy_rate),\n        \"occupied=\" + Math.round(r.occupied) + \"i\",\n        \"capacity=\" + Math.round(r.capacity) + \"i\",\n        \"is_holiday=\" + (r.is_holiday ? \"true\" : \"false\"),\n        \"sent_at_ms=\" + Math.round(r.sent_at_ms) + \"i\",\n        \"nodered_at_ms=\" + now + \"i\",\n        \"latency_ms=\" + (now - Math.round(r.sent_at_ms)) + \"i\"\n    ];\n    if (typeof r.temperature === \"number\") f.push(\"temperature=\" + r.temperature);\n    if (typeof r.rain === \"number\") f.push(\"rain=\" + r.rain);\n    line = \"occupancy,zone=\" + esc(r.zone) + \" \" + f.join(\",\") + \" \" + msg.time_ms;\n}\nmsg.url = (env.get(\"INFLUX_URL\") || \"http://influxdb:8086\") + \"/api/v2/write?org=\" +\n    encodeURIComponent(env.get(\"INFLUX_ORG\") || \"smartparking\") + \"&bucket=\" +\n    encodeURIComponent(env.get(\"INFLUX_BUCKET\") || \"parking\") + \"&precision=ms\";\nmsg.method = \"POST\";\nmsg.headers = { \"Authorization\": \"Token \" + (env.get(\"INFLUX_TOKEN\") || \"\"), \"Content-Type\": \"text/plain; charset=utf-8\" };\nmsg.line = line;\nmsg.payload = line;\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 570,
+    "y": 120,
+    "wires": [
+      [
+        "sp_http"
+      ]
+    ]
+  },
+  {
+    "id": "sp_http",
+    "type": "http request",
+    "z": "sp_tab",
+    "name": "InfluxDB write",
+    "method": "use",
+    "ret": "txt",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": true,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 780,
+    "y": 120,
+    "wires": [
+      [
+        "sp_check"
+      ]
+    ]
+  },
+  {
+    "id": "sp_check",
+    "type": "function",
+    "z": "sp_tab",
+    "name": "Check write",
+    "func": "// InfluxDB answers 204 when the write worked.\nif (msg.statusCode !== 204) {\n    node.warn(\"InfluxDB write failed (\" + msg.statusCode + \"): \" + msg.payload + \" | line: \" + msg.line);\n    node.status({ fill: \"red\", shape: \"dot\", text: \"write error \" + msg.statusCode });\n}\nreturn null;\n",
+    "outputs": 0,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 960,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "sp_debug_rejected",
+    "type": "debug",
+    "z": "sp_tab",
+    "name": "Rejected readings",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "reason",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 580,
+    "y": 200,
+    "wires": []
+  }
+]

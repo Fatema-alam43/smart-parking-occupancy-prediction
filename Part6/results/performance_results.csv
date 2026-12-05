@@ -1,0 +1,13 @@
+phase,speed,path,sent,arrived,target_msg_per_s,sent_msg_per_s,arrived_msg_per_s,latency_mean_ms,latency_p50_ms,latency_p95_ms,latency_max_ms,latency_growth_ms,finished_after_send_s,kept_up
+warm-up,warm-up,reading stored (Node-RED),11520,11520,,99310.3,7128.7,1170.5,1537.0,1580.0,1582.0,1171.0,1.5,no
+warm-up,warm-up,forecast written (scorer),1440,940,,12413.8,525.7,549.1,563.0,673.0,1754.0,418.0,1.67,no
+1x,1x,reading stored (Node-RED),300,300,1.0,1.1,1.1,24.6,26.5,42.0,49.0,-4.5,0.02,yes
+1x,1x,forecast written (scorer),300,300,1.0,1.1,1.1,565.1,563.0,998.1,1019.0,-330.0,0.64,yes
+10x,10x,reading stored (Node-RED),2580,2580,10.0,10.1,10.1,15.8,17.0,30.0,102.0,-3.0,0.02,yes
+10x,10x,forecast written (scorer),2580,2580,10.0,10.1,10.0,607.0,592.0,1059.0,1103.0,75.0,0.93,yes
+100x,100x,reading stored (Node-RED),10080,10080,100.0,100.1,102.6,-125.9,9.0,21.0,86.0,-7.0,0.0,yes
+100x,100x,forecast written (scorer),10080,10000,100.0,100.1,98.9,730.1,699.0,1195.0,5125.0,191.0,0.48,no
+1000x,1000x,reading stored (Node-RED),10080,10080,1000.0,1000.7,1000.2,-1848.6,-2400.0,10.0,30.0,2410.0,0.0,no
+1000x,1000x,forecast written (scorer),10080,8480,1000.0,1000.7,754.2,361.9,356.0,557.0,1246.0,21.0,1.17,no
+max,max,reading stored (Node-RED),7200,7200,,194594.6,6010.0,653.8,692.0,1177.0,1178.0,395.0,1.16,yes
+max,max,forecast written (scorer),7200,3154,,194594.6,1161.7,836.5,691.0,2695.0,2696.0,1392.0,2.68,no

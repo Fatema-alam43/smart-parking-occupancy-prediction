@@ -1,0 +1,226 @@
+from_zone,to_zone,minutes
+Banks,Banks,0.0
+Banks,County,10.8
+Banks,Family,7.9
+Banks,Hardware,8.9
+Banks,Hyatt,14.5
+Banks,Library,14.7
+Banks,Magistrates,15.4
+Banks,McKillop,6.7
+Banks,Mint,14.4
+Banks,Princes Theatre,16.8
+Banks,Rialto,7.3
+Banks,Supreme,9.8
+Banks,Titles,13.7
+Banks,Twin Towers,18.4
+Banks,Windsor,14.7
+County,Banks,10.8
+County,County,0.0
+County,Family,3.6
+County,Hardware,5.4
+County,Hyatt,21.4
+County,Library,16.3
+County,Magistrates,4.8
+County,McKillop,7.8
+County,Mint,5.0
+County,Princes Theatre,18.1
+County,Rialto,10.1
+County,Supreme,3.6
+County,Titles,8.4
+County,Twin Towers,24.2
+County,Windsor,18.1
+Family,Banks,7.9
+Family,County,3.6
+Family,Family,0.0
+Family,Hardware,6.3
+Family,Hyatt,20.3
+Family,Library,16.8
+Family,Magistrates,7.7
+Family,McKillop,7.3
+Family,Mint,8.4
+Family,Princes Theatre,18.8
+Family,Rialto,6.7
+Family,Supreme,5.3
+Family,Titles,10.6
+Family,Twin Towers,23.6
+Family,Windsor,18.1
+Hardware,Banks,8.9
+Hardware,County,5.4
+Hardware,Family,6.3
+Hardware,Hardware,0.0
+Hardware,Hyatt,16.3
+Hardware,Library,10.9
+Hardware,Magistrates,9.7
+Hardware,McKillop,3.1
+Hardware,Mint,6.2
+Hardware,Princes Theatre,12.8
+Hardware,Rialto,12.0
+Hardware,Supreme,1.9
+Hardware,Titles,5.0
+Hardware,Twin Towers,18.8
+Hardware,Windsor,12.7
+Hyatt,Banks,14.5
+Hyatt,County,21.4
+Hyatt,Family,20.3
+Hyatt,Hardware,16.3
+Hyatt,Hyatt,0.0
+Hyatt,Library,9.3
+Hyatt,Magistrates,26.0
+Hyatt,McKillop,13.6
+Hyatt,Mint,22.0
+Hyatt,Princes Theatre,9.8
+Hyatt,Rialto,21.8
+Hyatt,Supreme,18.2
+Hyatt,Titles,17.6
+Hyatt,Twin Towers,4.2
+Hyatt,Windsor,6.3
+Library,Banks,14.7
+Library,County,16.3
+Library,Family,16.8
+Library,Hardware,10.9
+Library,Hyatt,9.3
+Library,Library,0.0
+Library,Magistrates,20.0
+Library,McKillop,9.7
+Library,Mint,15.0
+Library,Princes Theatre,2.1
+Library,Rialto,20.9
+Library,Supreme,12.6
+Library,Titles,9.7
+Library,Twin Towers,9.7
+Library,Windsor,3.1
+Magistrates,Banks,15.4
+Magistrates,County,4.8
+Magistrates,Family,7.7
+Magistrates,Hardware,9.7
+Magistrates,Hyatt,26.0
+Magistrates,Library,20.0
+Magistrates,Magistrates,0.0
+Magistrates,McKillop,12.4
+Magistrates,Mint,5.6
+Magistrates,Princes Theatre,21.7
+Magistrates,Rialto,13.3
+Magistrates,Supreme,7.8
+Magistrates,Titles,10.9
+Magistrates,Twin Towers,28.6
+Magistrates,Windsor,22.2
+McKillop,Banks,6.7
+McKillop,County,7.8
+McKillop,Family,7.3
+McKillop,Hardware,3.1
+McKillop,Hyatt,13.6
+McKillop,Library,9.7
+McKillop,Magistrates,12.4
+McKillop,McKillop,0.0
+McKillop,Mint,9.2
+McKillop,Princes Theatre,11.8
+McKillop,Rialto,11.5
+McKillop,Supreme,4.8
+McKillop,Titles,7.1
+McKillop,Twin Towers,16.5
+McKillop,Windsor,10.9
+Mint,Banks,14.4
+Mint,County,5.0
+Mint,Family,8.4
+Mint,Hardware,6.2
+Mint,Hyatt,22.0
+Mint,Library,15.0
+Mint,Magistrates,5.6
+Mint,McKillop,9.2
+Mint,Mint,0.0
+Mint,Princes Theatre,16.5
+Mint,Rialto,15.0
+Mint,Supreme,4.6
+Mint,Titles,5.4
+Mint,Twin Towers,24.0
+Mint,Windsor,17.5
+Princes Theatre,Banks,16.8
+Princes Theatre,County,18.1
+Princes Theatre,Family,18.8
+Princes Theatre,Hardware,12.8
+Princes Theatre,Hyatt,9.8
+Princes Theatre,Library,2.1
+Princes Theatre,Magistrates,21.7
+Princes Theatre,McKillop,11.8
+Princes Theatre,Mint,16.5
+Princes Theatre,Princes Theatre,0.0
+Princes Theatre,Rialto,23.0
+Princes Theatre,Supreme,14.5
+Princes Theatre,Titles,11.1
+Princes Theatre,Twin Towers,9.3
+Princes Theatre,Windsor,3.6
+Rialto,Banks,7.3
+Rialto,County,10.1
+Rialto,Family,6.7
+Rialto,Hardware,12.0
+Rialto,Hyatt,21.8
+Rialto,Library,20.9
+Rialto,Magistrates,13.3
+Rialto,McKillop,11.5
+Rialto,Mint,15.0
+Rialto,Princes Theatre,23.0
+Rialto,Rialto,0.0
+Rialto,Supreme,11.7
+Rialto,Titles,16.8
+Rialto,Twin Towers,25.6
+Rialto,Windsor,21.4
+Supreme,Banks,9.8
+Supreme,County,3.6
+Supreme,Family,5.3
+Supreme,Hardware,1.9
+Supreme,Hyatt,18.2
+Supreme,Library,12.6
+Supreme,Magistrates,7.8
+Supreme,McKillop,4.8
+Supreme,Mint,4.6
+Supreme,Princes Theatre,14.5
+Supreme,Rialto,11.7
+Supreme,Supreme,0.0
+Supreme,Titles,5.3
+Supreme,Twin Towers,20.8
+Supreme,Windsor,14.6
+Titles,Banks,13.7
+Titles,County,8.4
+Titles,Family,10.6
+Titles,Hardware,5.0
+Titles,Hyatt,17.6
+Titles,Library,9.7
+Titles,Magistrates,10.9
+Titles,McKillop,7.1
+Titles,Mint,5.4
+Titles,Princes Theatre,11.1
+Titles,Rialto,16.8
+Titles,Supreme,5.3
+Titles,Titles,0.0
+Titles,Twin Towers,19.1
+Titles,Windsor,12.4
+Twin Towers,Banks,18.4
+Twin Towers,County,24.2
+Twin Towers,Family,23.6
+Twin Towers,Hardware,18.8
+Twin Towers,Hyatt,4.2
+Twin Towers,Library,9.7
+Twin Towers,Magistrates,28.6
+Twin Towers,McKillop,16.5
+Twin Towers,Mint,24.0
+Twin Towers,Princes Theatre,9.3
+Twin Towers,Rialto,25.6
+Twin Towers,Supreme,20.8
+Twin Towers,Titles,19.1
+Twin Towers,Twin Towers,0.0
+Twin Towers,Windsor,6.7
+Windsor,Banks,14.7
+Windsor,County,18.1
+Windsor,Family,18.1
+Windsor,Hardware,12.7
+Windsor,Hyatt,6.3
+Windsor,Library,3.1
+Windsor,Magistrates,22.2
+Windsor,McKillop,10.9
+Windsor,Mint,17.5
+Windsor,Princes Theatre,3.6
+Windsor,Rialto,21.4
+Windsor,Supreme,14.6
+Windsor,Titles,12.4
+Windsor,Twin Towers,6.7
+Windsor,Windsor,0.0

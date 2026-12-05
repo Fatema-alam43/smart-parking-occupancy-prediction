@@ -1,0 +1,721 @@
+zone,day_type,hour,expected_arrivals
+Banks,weekday,0,3.04
+Banks,weekday,1,1.8
+Banks,weekday,2,2.0
+Banks,weekday,3,1.76
+Banks,weekday,4,1.94
+Banks,weekday,5,3.7
+Banks,weekday,6,5.9
+Banks,weekday,7,4.92
+Banks,weekday,8,5.64
+Banks,weekday,9,5.16
+Banks,weekday,10,6.22
+Banks,weekday,11,3.98
+Banks,weekday,12,3.7
+Banks,weekday,13,4.74
+Banks,weekday,14,3.36
+Banks,weekday,15,4.24
+Banks,weekday,16,3.3
+Banks,weekday,17,3.9
+Banks,weekday,18,5.44
+Banks,weekday,19,5.02
+Banks,weekday,20,5.04
+Banks,weekday,21,3.0
+Banks,weekday,22,3.36
+Banks,weekday,23,3.28
+Banks,weekend,0,3.62
+Banks,weekend,1,2.81
+Banks,weekend,2,2.71
+Banks,weekend,3,1.9
+Banks,weekend,4,2.29
+Banks,weekend,5,2.38
+Banks,weekend,6,4.76
+Banks,weekend,7,4.33
+Banks,weekend,8,4.95
+Banks,weekend,9,6.19
+Banks,weekend,10,5.24
+Banks,weekend,11,5.29
+Banks,weekend,12,3.67
+Banks,weekend,13,4.19
+Banks,weekend,14,4.1
+Banks,weekend,15,4.33
+Banks,weekend,16,3.48
+Banks,weekend,17,4.81
+Banks,weekend,18,6.14
+Banks,weekend,19,6.1
+Banks,weekend,20,3.62
+Banks,weekend,21,2.9
+Banks,weekend,22,3.0
+Banks,weekend,23,3.62
+County,weekday,0,4.0
+County,weekday,1,2.44
+County,weekday,2,1.5
+County,weekday,3,2.5
+County,weekday,4,2.5
+County,weekday,5,5.7
+County,weekday,6,6.64
+County,weekday,7,5.98
+County,weekday,8,8.5
+County,weekday,9,10.12
+County,weekday,10,17.6
+County,weekday,11,5.54
+County,weekday,12,4.98
+County,weekday,13,5.82
+County,weekday,14,5.46
+County,weekday,15,2.88
+County,weekday,16,3.34
+County,weekday,17,5.48
+County,weekday,18,8.22
+County,weekday,19,15.08
+County,weekday,20,8.26
+County,weekday,21,4.2
+County,weekday,22,3.74
+County,weekday,23,5.46
+County,weekend,0,3.05
+County,weekend,1,3.33
+County,weekend,2,2.14
+County,weekend,3,2.33
+County,weekend,4,3.1
+County,weekend,5,3.14
+County,weekend,6,3.62
+County,weekend,7,5.95
+County,weekend,8,8.24
+County,weekend,9,9.19
+County,weekend,10,5.86
+County,weekend,11,5.67
+County,weekend,12,4.05
+County,weekend,13,5.33
+County,weekend,14,4.52
+County,weekend,15,4.67
+County,weekend,16,3.52
+County,weekend,17,4.9
+County,weekend,18,11.1
+County,weekend,19,10.33
+County,weekend,20,4.57
+County,weekend,21,2.9
+County,weekend,22,2.38
+County,weekend,23,4.14
+Family,weekday,0,1.78
+Family,weekday,1,1.46
+Family,weekday,2,1.12
+Family,weekday,3,1.8
+Family,weekday,4,1.64
+Family,weekday,5,2.36
+Family,weekday,6,8.58
+Family,weekday,7,6.18
+Family,weekday,8,5.0
+Family,weekday,9,7.4
+Family,weekday,10,12.48
+Family,weekday,11,5.62
+Family,weekday,12,4.9
+Family,weekday,13,3.82
+Family,weekday,14,4.64
+Family,weekday,15,2.8
+Family,weekday,16,2.24
+Family,weekday,17,3.4
+Family,weekday,18,5.28
+Family,weekday,19,7.74
+Family,weekday,20,6.02
+Family,weekday,21,2.76
+Family,weekday,22,2.02
+Family,weekday,23,2.18
+Family,weekend,0,2.67
+Family,weekend,1,2.38
+Family,weekend,2,1.43
+Family,weekend,3,1.43
+Family,weekend,4,2.19
+Family,weekend,5,1.9
+Family,weekend,6,1.81
+Family,weekend,7,4.9
+Family,weekend,8,7.19
+Family,weekend,9,6.81
+Family,weekend,10,4.76
+Family,weekend,11,4.57
+Family,weekend,12,3.57
+Family,weekend,13,3.33
+Family,weekend,14,3.57
+Family,weekend,15,2.38
+Family,weekend,16,2.33
+Family,weekend,17,3.19
+Family,weekend,18,5.1
+Family,weekend,19,10.52
+Family,weekend,20,5.9
+Family,weekend,21,1.81
+Family,weekend,22,1.71
+Family,weekend,23,2.05
+Hardware,weekday,0,1.74
+Hardware,weekday,1,1.52
+Hardware,weekday,2,2.12
+Hardware,weekday,3,2.04
+Hardware,weekday,4,2.7
+Hardware,weekday,5,5.48
+Hardware,weekday,6,10.68
+Hardware,weekday,7,9.32
+Hardware,weekday,8,6.1
+Hardware,weekday,9,16.04
+Hardware,weekday,10,13.78
+Hardware,weekday,11,5.18
+Hardware,weekday,12,5.82
+Hardware,weekday,13,4.96
+Hardware,weekday,14,5.18
+Hardware,weekday,15,5.6
+Hardware,weekday,16,4.6
+Hardware,weekday,17,5.6
+Hardware,weekday,18,11.88
+Hardware,weekday,19,5.5
+Hardware,weekday,20,4.84
+Hardware,weekday,21,1.86
+Hardware,weekday,22,1.9
+Hardware,weekday,23,2.38
+Hardware,weekend,0,2.86
+Hardware,weekend,1,1.24
+Hardware,weekend,2,1.81
+Hardware,weekend,3,1.62
+Hardware,weekend,4,2.0
+Hardware,weekend,5,2.05
+Hardware,weekend,6,3.33
+Hardware,weekend,7,4.24
+Hardware,weekend,8,5.9
+Hardware,weekend,9,15.43
+Hardware,weekend,10,17.05
+Hardware,weekend,11,10.48
+Hardware,weekend,12,6.29
+Hardware,weekend,13,5.71
+Hardware,weekend,14,5.52
+Hardware,weekend,15,4.48
+Hardware,weekend,16,3.81
+Hardware,weekend,17,5.43
+Hardware,weekend,18,8.95
+Hardware,weekend,19,6.29
+Hardware,weekend,20,3.71
+Hardware,weekend,21,2.43
+Hardware,weekend,22,3.0
+Hardware,weekend,23,3.14
+Hyatt,weekday,0,2.24
+Hyatt,weekday,1,1.24
+Hyatt,weekday,2,1.2
+Hyatt,weekday,3,1.36
+Hyatt,weekday,4,2.24
+Hyatt,weekday,5,10.7
+Hyatt,weekday,6,12.96
+Hyatt,weekday,7,9.28
+Hyatt,weekday,8,6.44
+Hyatt,weekday,9,11.78
+Hyatt,weekday,10,7.64
+Hyatt,weekday,11,4.4
+Hyatt,weekday,12,4.66
+Hyatt,weekday,13,3.62
+Hyatt,weekday,14,4.52
+Hyatt,weekday,15,4.44
+Hyatt,weekday,16,2.64
+Hyatt,weekday,17,4.86
+Hyatt,weekday,18,13.96
+Hyatt,weekday,19,7.12
+Hyatt,weekday,20,4.88
+Hyatt,weekday,21,1.78
+Hyatt,weekday,22,2.34
+Hyatt,weekday,23,2.02
+Hyatt,weekend,0,1.81
+Hyatt,weekend,1,0.86
+Hyatt,weekend,2,0.86
+Hyatt,weekend,3,0.71
+Hyatt,weekend,4,1.67
+Hyatt,weekend,5,2.76
+Hyatt,weekend,6,4.24
+Hyatt,weekend,7,4.67
+Hyatt,weekend,8,10.05
+Hyatt,weekend,9,11.81
+Hyatt,weekend,10,9.24
+Hyatt,weekend,11,7.86
+Hyatt,weekend,12,7.95
+Hyatt,weekend,13,6.48
+Hyatt,weekend,14,7.05
+Hyatt,weekend,15,5.1
+Hyatt,weekend,16,2.9
+Hyatt,weekend,17,6.67
+Hyatt,weekend,18,13.38
+Hyatt,weekend,19,4.62
+Hyatt,weekend,20,3.05
+Hyatt,weekend,21,1.86
+Hyatt,weekend,22,1.33
+Hyatt,weekend,23,2.14
+Library,weekday,0,2.16
+Library,weekday,1,2.58
+Library,weekday,2,3.4
+Library,weekday,3,3.14
+Library,weekday,4,3.26
+Library,weekday,5,4.72
+Library,weekday,6,6.26
+Library,weekday,7,4.24
+Library,weekday,8,4.0
+Library,weekday,9,7.84
+Library,weekday,10,12.5
+Library,weekday,11,8.6
+Library,weekday,12,5.4
+Library,weekday,13,4.72
+Library,weekday,14,4.72
+Library,weekday,15,4.42
+Library,weekday,16,4.02
+Library,weekday,17,5.98
+Library,weekday,18,10.22
+Library,weekday,19,6.68
+Library,weekday,20,3.18
+Library,weekday,21,3.2
+Library,weekday,22,3.04
+Library,weekday,23,2.94
+Library,weekend,0,2.38
+Library,weekend,1,1.86
+Library,weekend,2,2.1
+Library,weekend,3,2.14
+Library,weekend,4,3.19
+Library,weekend,5,2.24
+Library,weekend,6,3.52
+Library,weekend,7,3.05
+Library,weekend,8,4.43
+Library,weekend,9,9.57
+Library,weekend,10,11.81
+Library,weekend,11,10.19
+Library,weekend,12,3.33
+Library,weekend,13,5.57
+Library,weekend,14,3.81
+Library,weekend,15,4.05
+Library,weekend,16,3.86
+Library,weekend,17,4.9
+Library,weekend,18,4.71
+Library,weekend,19,2.86
+Library,weekend,20,2.71
+Library,weekend,21,2.19
+Library,weekend,22,2.52
+Library,weekend,23,2.62
+Magistrates,weekday,0,1.88
+Magistrates,weekday,1,1.46
+Magistrates,weekday,2,1.36
+Magistrates,weekday,3,1.72
+Magistrates,weekday,4,1.86
+Magistrates,weekday,5,5.14
+Magistrates,weekday,6,9.68
+Magistrates,weekday,7,8.44
+Magistrates,weekday,8,9.08
+Magistrates,weekday,9,11.04
+Magistrates,weekday,10,16.98
+Magistrates,weekday,11,8.38
+Magistrates,weekday,12,7.96
+Magistrates,weekday,13,6.76
+Magistrates,weekday,14,4.3
+Magistrates,weekday,15,4.38
+Magistrates,weekday,16,2.72
+Magistrates,weekday,17,5.96
+Magistrates,weekday,18,10.86
+Magistrates,weekday,19,13.4
+Magistrates,weekday,20,10.14
+Magistrates,weekday,21,5.24
+Magistrates,weekday,22,3.88
+Magistrates,weekday,23,3.84
+Magistrates,weekend,0,2.62
+Magistrates,weekend,1,1.48
+Magistrates,weekend,2,0.86
+Magistrates,weekend,3,1.14
+Magistrates,weekend,4,1.29
+Magistrates,weekend,5,2.19
+Magistrates,weekend,6,3.86
+Magistrates,weekend,7,7.19
+Magistrates,weekend,8,8.62
+Magistrates,weekend,9,9.57
+Magistrates,weekend,10,9.14
+Magistrates,weekend,11,7.38
+Magistrates,weekend,12,6.95
+Magistrates,weekend,13,5.62
+Magistrates,weekend,14,4.81
+Magistrates,weekend,15,4.48
+Magistrates,weekend,16,5.86
+Magistrates,weekend,17,7.0
+Magistrates,weekend,18,12.05
+Magistrates,weekend,19,13.24
+Magistrates,weekend,20,6.81
+Magistrates,weekend,21,3.9
+Magistrates,weekend,22,3.52
+Magistrates,weekend,23,4.0
+McKillop,weekday,0,2.34
+McKillop,weekday,1,1.38
+McKillop,weekday,2,1.28
+McKillop,weekday,3,1.82
+McKillop,weekday,4,2.94
+McKillop,weekday,5,4.86
+McKillop,weekday,6,9.74
+McKillop,weekday,7,5.88
+McKillop,weekday,8,3.48
+McKillop,weekday,9,8.54
+McKillop,weekday,10,4.62
+McKillop,weekday,11,3.8
+McKillop,weekday,12,3.46
+McKillop,weekday,13,3.6
+McKillop,weekday,14,3.82
+McKillop,weekday,15,3.64
+McKillop,weekday,16,4.08
+McKillop,weekday,17,3.72
+McKillop,weekday,18,6.54
+McKillop,weekday,19,4.62
+McKillop,weekday,20,2.9
+McKillop,weekday,21,2.1
+McKillop,weekday,22,1.86
+McKillop,weekday,23,2.34
+McKillop,weekend,0,2.14
+McKillop,weekend,1,1.67
+McKillop,weekend,2,1.86
+McKillop,weekend,3,1.33
+McKillop,weekend,4,1.71
+McKillop,weekend,5,2.57
+McKillop,weekend,6,3.9
+McKillop,weekend,7,3.1
+McKillop,weekend,8,5.95
+McKillop,weekend,9,8.57
+McKillop,weekend,10,10.14
+McKillop,weekend,11,4.38
+McKillop,weekend,12,3.29
+McKillop,weekend,13,3.67
+McKillop,weekend,14,3.1
+McKillop,weekend,15,3.14
+McKillop,weekend,16,3.62
+McKillop,weekend,17,4.52
+McKillop,weekend,18,6.48
+McKillop,weekend,19,2.67
+McKillop,weekend,20,1.81
+McKillop,weekend,21,1.48
+McKillop,weekend,22,2.05
+McKillop,weekend,23,2.67
+Mint,weekday,0,2.62
+Mint,weekday,1,1.58
+Mint,weekday,2,1.88
+Mint,weekday,3,2.18
+Mint,weekday,4,3.26
+Mint,weekday,5,4.52
+Mint,weekday,6,7.74
+Mint,weekday,7,7.28
+Mint,weekday,8,8.1
+Mint,weekday,9,18.42
+Mint,weekday,10,8.8
+Mint,weekday,11,4.9
+Mint,weekday,12,4.92
+Mint,weekday,13,6.1
+Mint,weekday,14,5.88
+Mint,weekday,15,3.38
+Mint,weekday,16,3.42
+Mint,weekday,17,4.94
+Mint,weekday,18,13.02
+Mint,weekday,19,12.72
+Mint,weekday,20,5.62
+Mint,weekday,21,2.86
+Mint,weekday,22,2.28
+Mint,weekday,23,2.36
+Mint,weekend,0,2.38
+Mint,weekend,1,1.71
+Mint,weekend,2,1.67
+Mint,weekend,3,1.81
+Mint,weekend,4,3.14
+Mint,weekend,5,2.29
+Mint,weekend,6,2.52
+Mint,weekend,7,5.76
+Mint,weekend,8,7.81
+Mint,weekend,9,7.95
+Mint,weekend,10,8.95
+Mint,weekend,11,7.33
+Mint,weekend,12,5.43
+Mint,weekend,13,6.1
+Mint,weekend,14,4.86
+Mint,weekend,15,3.43
+Mint,weekend,16,5.29
+Mint,weekend,17,6.43
+Mint,weekend,18,12.1
+Mint,weekend,19,13.81
+Mint,weekend,20,4.62
+Mint,weekend,21,2.57
+Mint,weekend,22,2.86
+Mint,weekend,23,1.62
+Princes Theatre,weekday,0,1.84
+Princes Theatre,weekday,1,1.54
+Princes Theatre,weekday,2,5.02
+Princes Theatre,weekday,3,3.12
+Princes Theatre,weekday,4,2.46
+Princes Theatre,weekday,5,9.24
+Princes Theatre,weekday,6,18.6
+Princes Theatre,weekday,7,9.02
+Princes Theatre,weekday,8,11.56
+Princes Theatre,weekday,9,22.0
+Princes Theatre,weekday,10,22.26
+Princes Theatre,weekday,11,13.26
+Princes Theatre,weekday,12,10.38
+Princes Theatre,weekday,13,8.62
+Princes Theatre,weekday,14,4.66
+Princes Theatre,weekday,15,2.68
+Princes Theatre,weekday,16,3.7
+Princes Theatre,weekday,17,8.32
+Princes Theatre,weekday,18,37.02
+Princes Theatre,weekday,19,20.76
+Princes Theatre,weekday,20,4.9
+Princes Theatre,weekday,21,2.16
+Princes Theatre,weekday,22,2.76
+Princes Theatre,weekday,23,3.02
+Princes Theatre,weekend,0,2.95
+Princes Theatre,weekend,1,1.57
+Princes Theatre,weekend,2,1.86
+Princes Theatre,weekend,3,1.0
+Princes Theatre,weekend,4,2.14
+Princes Theatre,weekend,5,3.05
+Princes Theatre,weekend,6,4.9
+Princes Theatre,weekend,7,5.62
+Princes Theatre,weekend,8,6.76
+Princes Theatre,weekend,9,13.0
+Princes Theatre,weekend,10,19.0
+Princes Theatre,weekend,11,32.52
+Princes Theatre,weekend,12,14.14
+Princes Theatre,weekend,13,9.1
+Princes Theatre,weekend,14,3.48
+Princes Theatre,weekend,15,5.52
+Princes Theatre,weekend,16,6.38
+Princes Theatre,weekend,17,18.19
+Princes Theatre,weekend,18,25.86
+Princes Theatre,weekend,19,8.57
+Princes Theatre,weekend,20,3.48
+Princes Theatre,weekend,21,2.33
+Princes Theatre,weekend,22,2.71
+Princes Theatre,weekend,23,4.0
+Rialto,weekday,0,3.36
+Rialto,weekday,1,2.72
+Rialto,weekday,2,1.92
+Rialto,weekday,3,1.88
+Rialto,weekday,4,1.8
+Rialto,weekday,5,3.42
+Rialto,weekday,6,2.8
+Rialto,weekday,7,3.5
+Rialto,weekday,8,2.96
+Rialto,weekday,9,3.7
+Rialto,weekday,10,15.36
+Rialto,weekday,11,4.72
+Rialto,weekday,12,3.54
+Rialto,weekday,13,3.78
+Rialto,weekday,14,3.38
+Rialto,weekday,15,2.08
+Rialto,weekday,16,2.28
+Rialto,weekday,17,4.12
+Rialto,weekday,18,4.46
+Rialto,weekday,19,10.2
+Rialto,weekday,20,6.04
+Rialto,weekday,21,3.72
+Rialto,weekday,22,3.52
+Rialto,weekday,23,3.54
+Rialto,weekend,0,3.95
+Rialto,weekend,1,2.38
+Rialto,weekend,2,3.29
+Rialto,weekend,3,2.9
+Rialto,weekend,4,3.19
+Rialto,weekend,5,3.14
+Rialto,weekend,6,2.67
+Rialto,weekend,7,3.0
+Rialto,weekend,8,4.33
+Rialto,weekend,9,5.1
+Rialto,weekend,10,4.05
+Rialto,weekend,11,3.52
+Rialto,weekend,12,3.0
+Rialto,weekend,13,3.43
+Rialto,weekend,14,3.43
+Rialto,weekend,15,3.0
+Rialto,weekend,16,2.14
+Rialto,weekend,17,2.0
+Rialto,weekend,18,5.19
+Rialto,weekend,19,6.19
+Rialto,weekend,20,3.81
+Rialto,weekend,21,3.48
+Rialto,weekend,22,3.19
+Rialto,weekend,23,3.48
+Supreme,weekday,0,2.1
+Supreme,weekday,1,1.6
+Supreme,weekday,2,1.64
+Supreme,weekday,3,2.0
+Supreme,weekday,4,1.92
+Supreme,weekday,5,4.32
+Supreme,weekday,6,8.0
+Supreme,weekday,7,12.2
+Supreme,weekday,8,16.44
+Supreme,weekday,9,22.8
+Supreme,weekday,10,16.7
+Supreme,weekday,11,4.64
+Supreme,weekday,12,5.52
+Supreme,weekday,13,7.2
+Supreme,weekday,14,4.78
+Supreme,weekday,15,3.42
+Supreme,weekday,16,2.82
+Supreme,weekday,17,4.24
+Supreme,weekday,18,10.22
+Supreme,weekday,19,7.1
+Supreme,weekday,20,7.88
+Supreme,weekday,21,3.64
+Supreme,weekday,22,2.26
+Supreme,weekday,23,2.2
+Supreme,weekend,0,1.86
+Supreme,weekend,1,1.76
+Supreme,weekend,2,0.62
+Supreme,weekend,3,0.81
+Supreme,weekend,4,0.95
+Supreme,weekend,5,1.24
+Supreme,weekend,6,4.48
+Supreme,weekend,7,13.67
+Supreme,weekend,8,15.0
+Supreme,weekend,9,6.71
+Supreme,weekend,10,7.19
+Supreme,weekend,11,5.29
+Supreme,weekend,12,5.57
+Supreme,weekend,13,5.52
+Supreme,weekend,14,4.24
+Supreme,weekend,15,3.48
+Supreme,weekend,16,2.57
+Supreme,weekend,17,3.33
+Supreme,weekend,18,9.71
+Supreme,weekend,19,14.38
+Supreme,weekend,20,15.29
+Supreme,weekend,21,2.1
+Supreme,weekend,22,1.52
+Supreme,weekend,23,3.0
+Titles,weekday,0,1.66
+Titles,weekday,1,2.62
+Titles,weekday,2,1.7
+Titles,weekday,3,2.38
+Titles,weekday,4,3.04
+Titles,weekday,5,8.5
+Titles,weekday,6,8.86
+Titles,weekday,7,7.2
+Titles,weekday,8,9.38
+Titles,weekday,9,18.64
+Titles,weekday,10,27.84
+Titles,weekday,11,12.98
+Titles,weekday,12,9.02
+Titles,weekday,13,9.2
+Titles,weekday,14,6.32
+Titles,weekday,15,4.38
+Titles,weekday,16,5.26
+Titles,weekday,17,10.18
+Titles,weekday,18,28.0
+Titles,weekday,19,20.64
+Titles,weekday,20,8.18
+Titles,weekday,21,2.38
+Titles,weekday,22,2.4
+Titles,weekday,23,1.92
+Titles,weekend,0,1.1
+Titles,weekend,1,0.67
+Titles,weekend,2,1.19
+Titles,weekend,3,1.0
+Titles,weekend,4,2.9
+Titles,weekend,5,5.24
+Titles,weekend,6,5.62
+Titles,weekend,7,3.9
+Titles,weekend,8,8.81
+Titles,weekend,9,24.52
+Titles,weekend,10,24.05
+Titles,weekend,11,15.86
+Titles,weekend,12,10.05
+Titles,weekend,13,7.95
+Titles,weekend,14,7.48
+Titles,weekend,15,5.86
+Titles,weekend,16,4.38
+Titles,weekend,17,12.05
+Titles,weekend,18,20.71
+Titles,weekend,19,13.52
+Titles,weekend,20,4.24
+Titles,weekend,21,2.14
+Titles,weekend,22,1.95
+Titles,weekend,23,2.81
+Twin Towers,weekday,0,1.22
+Twin Towers,weekday,1,1.28
+Twin Towers,weekday,2,1.02
+Twin Towers,weekday,3,1.18
+Twin Towers,weekday,4,2.82
+Twin Towers,weekday,5,5.18
+Twin Towers,weekday,6,6.88
+Twin Towers,weekday,7,8.08
+Twin Towers,weekday,8,5.92
+Twin Towers,weekday,9,8.62
+Twin Towers,weekday,10,6.3
+Twin Towers,weekday,11,4.18
+Twin Towers,weekday,12,4.24
+Twin Towers,weekday,13,3.96
+Twin Towers,weekday,14,4.16
+Twin Towers,weekday,15,4.3
+Twin Towers,weekday,16,3.52
+Twin Towers,weekday,17,4.82
+Twin Towers,weekday,18,10.74
+Twin Towers,weekday,19,4.78
+Twin Towers,weekday,20,2.48
+Twin Towers,weekday,21,2.26
+Twin Towers,weekday,22,1.96
+Twin Towers,weekday,23,1.94
+Twin Towers,weekend,0,1.52
+Twin Towers,weekend,1,0.95
+Twin Towers,weekend,2,1.43
+Twin Towers,weekend,3,1.38
+Twin Towers,weekend,4,2.0
+Twin Towers,weekend,5,2.29
+Twin Towers,weekend,6,4.33
+Twin Towers,weekend,7,3.81
+Twin Towers,weekend,8,6.33
+Twin Towers,weekend,9,6.62
+Twin Towers,weekend,10,6.24
+Twin Towers,weekend,11,5.05
+Twin Towers,weekend,12,6.48
+Twin Towers,weekend,13,6.19
+Twin Towers,weekend,14,3.62
+Twin Towers,weekend,15,4.76
+Twin Towers,weekend,16,3.05
+Twin Towers,weekend,17,6.57
+Twin Towers,weekend,18,8.48
+Twin Towers,weekend,19,4.05
+Twin Towers,weekend,20,2.05
+Twin Towers,weekend,21,2.43
+Twin Towers,weekend,22,1.29
+Twin Towers,weekend,23,2.29
+Windsor,weekday,0,2.16
+Windsor,weekday,1,2.02
+Windsor,weekday,2,2.26
+Windsor,weekday,3,2.9
+Windsor,weekday,4,3.42
+Windsor,weekday,5,5.04
+Windsor,weekday,6,10.1
+Windsor,weekday,7,4.52
+Windsor,weekday,8,3.78
+Windsor,weekday,9,8.54
+Windsor,weekday,10,8.98
+Windsor,weekday,11,5.18
+Windsor,weekday,12,4.44
+Windsor,weekday,13,3.42
+Windsor,weekday,14,3.76
+Windsor,weekday,15,3.46
+Windsor,weekday,16,5.06
+Windsor,weekday,17,5.16
+Windsor,weekday,18,12.06
+Windsor,weekday,19,2.9
+Windsor,weekday,20,2.72
+Windsor,weekday,21,1.7
+Windsor,weekday,22,2.3
+Windsor,weekday,23,2.84
+Windsor,weekend,0,2.62
+Windsor,weekend,1,1.43
+Windsor,weekend,2,1.86
+Windsor,weekend,3,2.29
+Windsor,weekend,4,2.9
+Windsor,weekend,5,4.19
+Windsor,weekend,6,3.19
+Windsor,weekend,7,3.05
+Windsor,weekend,8,5.38
+Windsor,weekend,9,8.52
+Windsor,weekend,10,5.67
+Windsor,weekend,11,8.33
+Windsor,weekend,12,7.48
+Windsor,weekend,13,5.14
+Windsor,weekend,14,3.81
+Windsor,weekend,15,4.67
+Windsor,weekend,16,4.81
+Windsor,weekend,17,7.19
+Windsor,weekend,18,7.43
+Windsor,weekend,19,3.29
+Windsor,weekend,20,2.05
+Windsor,weekend,21,1.9
+Windsor,weekend,22,2.14
+Windsor,weekend,23,3.19

@@ -1,0 +1,68 @@
+{
+  "finished": "2026-12-04 18:22",
+  "plan": "Full",
+  "machine": "Darwin arm64, Python 3.9.6",
+  "readings": 41760,
+  "phases": [
+    {
+      "name": "warm-up",
+      "start": "2019-08-03",
+      "end": "2019-08-11",
+      "speed": null,
+      "sent": 11520,
+      "send_started_ms": 1796425384159,
+      "send_finished_ms": 1796425384275,
+      "failures": 0
+    },
+    {
+      "name": "1x",
+      "start": "2019-08-11 00:00",
+      "end": "2019-08-11 05:00",
+      "speed": 60,
+      "sent": 300,
+      "send_started_ms": 1796425399678,
+      "send_finished_ms": 1796425684691,
+      "failures": 0
+    },
+    {
+      "name": "10x",
+      "start": "2019-08-11 05:00",
+      "end": "2019-08-13 00:00",
+      "speed": 600,
+      "sent": 2580,
+      "send_started_ms": 1796425697118,
+      "send_finished_ms": 1796425953625,
+      "failures": 0
+    },
+    {
+      "name": "100x",
+      "start": "2019-08-13",
+      "end": "2019-08-20",
+      "speed": 6000,
+      "sent": 10080,
+      "send_started_ms": 1796425966322,
+      "send_finished_ms": 1796426066980,
+      "failures": 0
+    },
+    {
+      "name": "1000x",
+      "start": "2019-08-20",
+      "end": "2019-08-27",
+      "speed": 60000,
+      "sent": 10080,
+      "send_started_ms": 1796426079592,
+      "send_finished_ms": 1796426089665,
+      "failures": 0
+    },
+    {
+      "name": "max",
+      "start": "2019-08-27",
+      "end": "2019-09-01",
+      "speed": null,
+      "sent": 7200,
+      "send_started_ms": 1796426102194,
+      "send_finished_ms": 1796426102231,
+      "failures": 0
+    }
+  ]
+}

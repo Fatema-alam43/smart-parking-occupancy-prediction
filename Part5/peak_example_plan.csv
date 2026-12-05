@@ -1,0 +1,21 @@
+from_zone,to_zone,drivers
+Banks,Banks,5
+County,County,10
+Family,Family,7
+Hardware,Hardware,9
+Hardware,Titles,7
+Hyatt,Hyatt,7
+Hyatt,Library,5
+Library,Library,8
+Magistrates,Magistrates,11
+McKillop,Banks,3
+McKillop,McKillop,6
+Mint,Mint,18
+Princes Theatre,Princes Theatre,22
+Rialto,Rialto,4
+Supreme,County,5
+Supreme,Supreme,18
+Titles,Titles,19
+Twin Towers,Twin Towers,9
+Windsor,Library,3
+Windsor,Windsor,6

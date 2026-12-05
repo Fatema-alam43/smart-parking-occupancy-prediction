@@ -1,0 +1,7 @@
+nodered/externalModules/
+nodered/node_modules/
+nodered/.config.*.json
+nodered/.flows*.backup
+nodered/package*.json
+nodered/lib/
+__pycache__/

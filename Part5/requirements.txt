@@ -1,0 +1,6 @@
+# Part 5 (add to the same Python environment as Part 4)
+pandas
+pyarrow
+pulp>=2.7,<3          # PuLP 2.x API (as in Lab 3); version 3+ changed the API
+highspy                 # optional solver; PuLP 2.x already includes CBC
+influxdb-client

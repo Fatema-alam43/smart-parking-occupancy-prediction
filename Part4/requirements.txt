@@ -1,0 +1,10 @@
+# Part 4 live pipeline (Python 3.10+). Install inside the same environment Part 3 used,
+# so LightGBM and scikit-learn match the versions the model was saved with.
+pandas
+pyarrow
+numpy
+lightgbm
+scikit-learn
+joblib
+confluent-kafka
+influxdb-client

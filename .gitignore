@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Mac
+.DS_Store
+
+# Data and models (too large for GitHub)
+*.parquet
+*.joblib
+*.zip
+Part1/data/
+Part3/models/
+
+# Node-RED runtime files
+Part4/nodered/node_modules/
+Part4/nodered/.config*.json
+Part4/nodered/*.backup
+Part4/nodered/lib/

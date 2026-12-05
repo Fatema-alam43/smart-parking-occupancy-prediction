@@ -1,0 +1,8 @@
+# Part 6 (install into the same environment as Parts 4 and 5)
+pandas
+pyarrow
+numpy
+matplotlib
+confluent-kafka
+influxdb-client
+pulp>=2.7,<3

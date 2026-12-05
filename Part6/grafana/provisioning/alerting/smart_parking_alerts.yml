@@ -1,0 +1,88 @@
+# Part 6: Grafana alert rule, loaded when Grafana starts.
+# Fires for a zone when its newest 1-hour P50 forecast is above 90%.
+#
+# The replay keeps its 2019 timestamps, and Grafana alert rules normally look at
+# "the last few minutes" of wall-clock time. So the query below sets its own time
+# range and takes the newest forecast point of each zone, whatever its date.
+#
+# Grafana expands $NAME in provisioning files as an environment variable, so the
+# template variables below are written with a double dollar sign.
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: smart-parking
+    folder: Smart Parking
+    interval: 10s
+    rules:
+      - uid: zone-filling-soon
+        title: Zone filling soon
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+          project: smart-parking
+        annotations:
+          summary: "{{ $$labels.zone }} is forecast to be over 90% full within the hour"
+          description: >-
+            The newest 1-hour P50 forecast for {{ $$labels.zone }} is
+            {{ humanizePercentage $$values.B.Value }}. See the Advice for drivers
+            panel for the nearest zone with space.
+        data:
+          - refId: A
+            datasourceUid: influxdb
+            relativeTimeRange:
+              from: 600
+              to: 0
+            model:
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              query: |
+                from(bucket: "parking")
+                  |> range(start: 2019-01-01T00:00:00Z, stop: 2020-01-01T00:00:00Z)
+                  |> filter(fn: (r) => r._measurement == "forecast" and r._field == "p50" and r.horizon == "1h")
+                  |> group(columns: ["zone"])
+                  |> last()
+                  |> keep(columns: ["_time", "_value", "zone"])
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange:
+              from: 600
+              to: 0
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              settings:
+                mode: dropNN
+              datasource:
+                type: __expr__
+                uid: __expr__
+          - refId: C
+            datasourceUid: __expr__
+            relativeTimeRange:
+              from: 600
+              to: 0
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              conditions:
+                - type: query
+                  evaluator:
+                    type: gt
+                    params: [0.9]
+                  operator:
+                    type: and
+                  query:
+                    params: [C]
+                  reducer:
+                    type: last
+                    params: []

@@ -1,0 +1,1737 @@
+{
+  "uid": "smart-parking",
+  "title": "Smart Parking: live operations",
+  "tags": [
+    "smart-parking"
+  ],
+  "timezone": "Australia/Melbourne",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "editable": true,
+  "graphTooltip": 1,
+  "time": {
+    "from": "2019-08-10T00:00:00+10:00",
+    "to": "2019-09-01T03:00:00+10:00"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "1s",
+      "5s",
+      "10s",
+      "30s",
+      "1m"
+    ]
+  },
+  "links": [
+    {
+      "type": "link",
+      "title": "Whole test period",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": "Show the dashboard as it was at 2019-09-01 03:00",
+      "url": "/d/smart-parking/smart-parking-live-operations?from=1565359200000&to=1567270800000&var-zone=Princes%20Theatre&var-horizon=1h&var-threshold=0.9"
+    },
+    {
+      "type": "link",
+      "title": "Sun 11 Aug 17:30 (alert)",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": "Show the dashboard as it was at 2019-08-11 17:31",
+      "url": "/d/smart-parking/smart-parking-live-operations?from=1565359200000&to=1565508660000&var-zone=Princes%20Theatre&var-horizon=1h&var-threshold=0.9"
+    },
+    {
+      "type": "link",
+      "title": "Thu 29 Aug 09:45 (morning peak)",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": "Show the dashboard as it was at 2019-08-29 09:46",
+      "url": "/d/smart-parking/smart-parking-live-operations?from=1566828000000&to=1567035960000&var-zone=Hardware&var-horizon=1h&var-threshold=0.9"
+    },
+    {
+      "type": "link",
+      "title": "Fri 30 Aug 19:45 (alert)",
+      "icon": "dashboard",
+      "targetBlank": false,
+      "keepTime": false,
+      "includeVars": false,
+      "tags": [],
+      "asDropdown": false,
+      "tooltip": "Show the dashboard as it was at 2019-08-30 19:46",
+      "url": "/d/smart-parking/smart-parking-live-operations?from=1566914400000&to=1567158360000&var-zone=Princes%20Theatre&var-horizon=1h&var-threshold=0.9"
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "zone",
+        "label": "Zone",
+        "type": "query",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "influxdb"
+        },
+        "refresh": 2,
+        "sort": 1,
+        "includeAll": false,
+        "multi": false,
+        "definition": "zones",
+        "query": "import \"influxdata/influxdb/schema\"\nschema.tagValues(bucket: \"parking\", tag: \"zone\", predicate: (r) => r._measurement == \"occupancy\", start: 2019-01-01T00:00:00Z)",
+        "current": {}
+      },
+      {
+        "name": "horizon",
+        "label": "Horizon",
+        "type": "custom",
+        "query": "1h,2h,3h",
+        "current": {
+          "text": "1h",
+          "value": "1h",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "1h",
+            "value": "1h",
+            "selected": true
+          },
+          {
+            "text": "2h",
+            "value": "2h",
+            "selected": false
+          },
+          {
+            "text": "3h",
+            "value": "3h",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "threshold",
+        "label": "Full at",
+        "type": "custom",
+        "query": "90% : 0.9,85% : 0.85,80% : 0.8,70% : 0.7",
+        "current": {
+          "text": "90%",
+          "value": "0.9",
+          "selected": true
+        },
+        "options": [
+          {
+            "text": "90%",
+            "value": "0.9",
+            "selected": true
+          },
+          {
+            "text": "85%",
+            "value": "0.85",
+            "selected": false
+          },
+          {
+            "text": "80%",
+            "value": "0.8",
+            "selected": false
+          },
+          {
+            "text": "70%",
+            "value": "0.7",
+            "selected": false
+          }
+        ]
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Right now: occupancy per zone",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Replay clock (latest reading)",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Time of the newest reading inside the dashboard time range. The data keeps its 2019 timestamps.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> last()\n  |> group()\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 1)\n  |> map(fn: (r) => ({_time: r._time, _value: int(v: r._time) / 1000000, _field: \"Melbourne time\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsIso",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Average occupancy, all zones",
+      "gridPos": {
+        "x": 0,
+        "y": 5,
+        "w": 5,
+        "h": 4
+      },
+      "description": "Mean of the latest occupancy rate of every zone.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> last()\n  |> group()\n  |> mean()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: \"Average\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.7
+              },
+              {
+                "color": "orange",
+                "value": 0.8
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "type": "bargauge",
+      "title": "Live occupancy per zone",
+      "gridPos": {
+        "x": 5,
+        "y": 1,
+        "w": 19,
+        "h": 8
+      },
+      "description": "Latest occupancy rate of each zone. Green below 70%, yellow from 70%, orange from 80%, red from 90%.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> last()\n  |> map(fn: (r) => ({_time: r._time, _value: r._value, _field: r.zone}))\n  |> group(columns: [\"_field\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 0,
+          "min": 0,
+          "max": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 0.7
+              },
+              {
+                "color": "orange",
+                "value": 0.8
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "vertical",
+        "displayMode": "basic",
+        "showUnfilled": true,
+        "valueMode": "color",
+        "namePlacement": "auto",
+        "minVizWidth": 8,
+        "minVizHeight": 16
+      }
+    },
+    {
+      "id": 5,
+      "type": "row",
+      "title": "Forecast for the selected zone",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 9,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Forecast vs actual: ${zone}, ${horizon} ahead",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 16,
+        "h": 10
+      },
+      "description": "Each forecast is plotted at the time it is about, so the blue line runs ahead of the actual line by the chosen horizon. The shaded band is P10 to P90 and should contain the actual value about 80% of the time.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "actual = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\" and r.zone == \"${zone}\")\n  |> map(fn: (r) => ({_time: r._time, _value: r._value, _field: \"actual\"}))\nfc = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r.zone == \"${zone}\" and r.horizon == \"${horizon}\")\n  |> filter(fn: (r) => r._field == \"p10\" or r._field == \"p50\" or r._field == \"p90\")\n  |> map(fn: (r) => ({_time: r._time, _value: r._value, _field: r._field}))\nunion(tables: [actual, fc]) |> group(columns: [\"_field\"]) |> sort(columns: [\"_time\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            }
+          },
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.9
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p10"
+            },
+            "properties": [
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.fillBelowTo",
+                "value": "p90"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "P10 to P90 band"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p90"
+            },
+            "properties": [
+              {
+                "id": "custom.lineWidth",
+                "value": 0
+              },
+              {
+                "id": "custom.fillOpacity",
+                "value": 20
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": false,
+                  "viz": false
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p50"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "P50 forecast"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "actual"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "text"
+                }
+              },
+              {
+                "id": "displayName",
+                "value": "Actual"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "table",
+      "title": "Zones filling soon (next hour)",
+      "gridPos": {
+        "x": 16,
+        "y": 10,
+        "w": 8,
+        "h": 10
+      },
+      "description": "Highest forecast for each zone over the hour after the replay clock. Filling soon: the P50 forecast reaches the threshold. Watch: only the cautious P90 forecast reaches it. An empty table means no zone is expected to fill up.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "import \"date\"\nrec = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> last()\n  |> group()\n  |> sort(columns: [\"_time\"], desc: true)\n  |> findRecord(fn: (key) => true, idx: 0)\nclock = if exists rec._time then rec._time else v.timeRangeStart\nfrom(bucket: \"parking\")\n  |> range(start: clock, stop: date.add(d: 61m, to: clock))\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r.horizon == \"1h\" and (r._field == \"p50\" or r._field == \"p90\"))\n  |> filter(fn: (r) => r._time > clock)\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"zone\"])\n  |> sort(columns: [\"p50\"], desc: true)\n  |> limit(n: 1)\n  |> group()\n  |> filter(fn: (r) => r.p90 >= ${threshold})\n  |> map(fn: (r) => ({zone: r.zone, status: if r.p50 >= ${threshold} then \"Filling soon\" else \"Watch\", p50: r.p50, p90: r.p90, peak_time: r._time}))\n  |> sort(columns: [\"p50\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zone"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Zone"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "status"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Status"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Filling soon": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "Filling soon"
+                      },
+                      "Watch": {
+                        "color": "orange",
+                        "index": 1,
+                        "text": "Watch"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p50"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Peak P50"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p90"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P90"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "peak_time"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Peak at"
+              },
+              {
+                "id": "unit",
+                "value": "time:HH:mm"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "row",
+      "title": "Advice for drivers (Part 5)",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 9,
+      "type": "table",
+      "title": "Recommendations at the latest forecast",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 16,
+        "h": 8
+      },
+      "description": "Alert: rule-based message when a zone is at 90% or its 1-hour P50 forecast reaches 90%, with the nearest zone forecast below 70%. LP plan: where the linear program sends the drivers a zone cannot take. Zones that need no action are hidden.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"recommendation\")\n  |> filter(fn: (r) => r._field == \"alert\" or r._field == \"lp_plan\" or r._field == \"minutes_to_full\" or r._field == \"p50_1h\" or r._field == \"demand\" or r._field == \"free_safe\")\n  |> last()\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group()\n  |> filter(fn: (r) => r.alert != \"\" or r.lp_plan != \"\")\n  |> keep(columns: [\"zone\", \"alert\", \"lp_plan\", \"p50_1h\", \"demand\", \"free_safe\"])\n  |> sort(columns: [\"alert\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "zone"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Zone"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "alert"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Alert"
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto",
+                  "wrapText": true
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "lp_plan"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "LP plan: send drivers to"
+              },
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "p50_1h"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "P50 in 1 h"
+              },
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "demand"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Drivers expected"
+              },
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "free_safe"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Safe free bays"
+              },
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
+        }
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "zone": 0,
+              "alert": 1,
+              "lp_plan": 2,
+              "p50_1h": 3,
+              "demand": 4,
+              "free_safe": 5
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Linear program, next hour",
+      "gridPos": {
+        "x": 16,
+        "y": 21,
+        "w": 8,
+        "h": 8
+      },
+      "description": "Result of the PuLP allocation at the latest forecast. Safe free bays use the P90 forecast. Not placed should stay at 0.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"recommendation_summary\")\n  |> group(columns: [\"_field\"])\n  |> sort(columns: [\"_time\"])\n  |> last()\n  |> map(fn: (r) => ({_time: r._time, _value: r._value, _field: r._field}))\n  |> group(columns: [\"_field\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "text"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "drivers_expected"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Drivers expected"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "free_safe_total"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Safe free bays"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "redirected"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Redirected"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unplaced"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Not placed"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "thresholds"
+                }
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total_walk_min"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Extra walking (min)"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "wideLayout": true
+      }
+    },
+    {
+      "id": 11,
+      "type": "row",
+      "title": "Live model accuracy",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 12,
+      "type": "stat",
+      "title": "MAE, ${horizon} forecasts",
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 4,
+        "h": 4
+      },
+      "description": "Mean absolute error of the P50 forecast against what really happened, in occupancy percentage points, for every forecast whose target time has passed. The seasonal naive baseline scores 7.5.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "import \"math\"\nf = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r._field == \"p50\" and r.horizon == \"${horizon}\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"p50\"})\na = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"actual\"})\njoin(tables: {f: f, a: a}, on: [\"_time\", \"zone\"])\n  |> map(fn: (r) => ({_value: math.abs(x: r.p50 - r.actual) * 100.0}))\n  |> group()\n  |> mean()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: \"All zones\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 2,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 7.5
+              },
+              {
+                "color": "red",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 13,
+      "type": "stat",
+      "title": "Actual inside P10 to P90",
+      "gridPos": {
+        "x": 0,
+        "y": 34,
+        "w": 4,
+        "h": 4
+      },
+      "description": "Share of actual values that fell inside the forecast band. The target is 80%.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "f = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r.horizon == \"${horizon}\" and (r._field == \"p10\" or r._field == \"p90\"))\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"p10\", \"p90\"])\na = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"actual\"})\njoin(tables: {f: f, a: a}, on: [\"_time\", \"zone\"])\n  |> map(fn: (r) => ({_value: if r.actual >= r.p10 and r.actual <= r.p90 then 100.0 else 0.0}))\n  |> group()\n  |> mean()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: \"Coverage\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 70
+              },
+              {
+                "color": "green",
+                "value": 75
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 14,
+      "type": "timeseries",
+      "title": "Hourly MAE of ${horizon} forecasts vs what happened",
+      "gridPos": {
+        "x": 4,
+        "y": 30,
+        "w": 20,
+        "h": 8
+      },
+      "description": "Absolute error of the P50 forecast, averaged per hour of target time, in occupancy percentage points. The dashed line is the seasonal naive baseline from Part 3 (7.5).",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "import \"math\"\nf = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r._field == \"p50\" and r.horizon == \"${horizon}\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"p50\"})\na = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"actual\"})\njoin(tables: {f: f, a: a}, on: [\"_time\", \"zone\"])\n  |> map(fn: (r) => ({_time: r._time, _value: math.abs(x: r.p50 - r.actual) * 100.0, _field: \"All zones\"}))\n  |> truncateTimeColumn(unit: 1h)\n  |> group(columns: [\"_time\", \"_field\"])\n  |> mean()\n  |> group(columns: [\"_field\"])\n  |> sort(columns: [\"_time\"])"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "import \"math\"\nf = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r._field == \"p50\" and r.horizon == \"${horizon}\" and r.zone == \"${zone}\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"p50\"})\na = from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"occupancy_rate\" and r.zone == \"${zone}\")\n  |> group(columns: [\"zone\"])\n  |> keep(columns: [\"_time\", \"zone\", \"_value\"])\n  |> rename(columns: {_value: \"actual\"})\njoin(tables: {f: f, a: a}, on: [\"_time\", \"zone\"])\n  |> map(fn: (r) => ({_time: r._time, _value: math.abs(x: r.p50 - r.actual) * 100.0, _field: \"Selected zone\"}))\n  |> truncateTimeColumn(unit: 1h)\n  |> group(columns: [\"_time\", \"_field\"])\n  |> mean()\n  |> group(columns: [\"_field\"])\n  |> sort(columns: [\"_time\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 1,
+          "custom": {
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "thresholdsStyle": {
+              "mode": "dashed"
+            },
+            "axisLabel": "percentage points"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 7.5
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "All zones"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "blue"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Selected zone"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              },
+              {
+                "id": "custom.lineWidth",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 15,
+      "type": "row",
+      "title": "Pipeline health",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 38,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Readings stored vs rejected",
+      "gridPos": {
+        "x": 0,
+        "y": 39,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Readings that passed the Node-RED checks and reached InfluxDB, and readings Node-RED rejected.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => (r._measurement == \"occupancy\" and r._field == \"occupancy_rate\") or (r._measurement == \"rejected\" and r._field == \"count\"))\n  |> group(columns: [\"_measurement\"])\n  |> count()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: if r._measurement == \"occupancy\" then \"Stored\" else \"Rejected\"}))\n  |> group(columns: [\"_field\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rejected"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 17,
+      "type": "stat",
+      "title": "Messages in the last real minute",
+      "gridPos": {
+        "x": 6,
+        "y": 39,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Wall-clock throughput: readings written to InfluxDB by Node-RED, and readings turned into forecasts by the scorer, during the last 60 real seconds. Shows 0 or No data when the replay is stopped.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "nowMs = int(v: now()) / 1000000\nfrom(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"nodered_at_ms\")\n  |> filter(fn: (r) => r._value >= nowMs - 60000)\n  |> group()\n  |> count()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: \"Readings stored\"}))"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "nowMs = int(v: now()) / 1000000\nfrom(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: 2100-01-01T00:00:00Z)\n  |> filter(fn: (r) => r._measurement == \"forecast\" and r._field == \"scored_at_ms\" and r.horizon == \"1h\")\n  |> filter(fn: (r) => r._value >= nowMs - 60000)\n  |> group()\n  |> count()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: \"Readings scored\"}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "title": "Latency, mean",
+      "gridPos": {
+        "x": 12,
+        "y": 39,
+        "w": 6,
+        "h": 4
+      },
+      "description": "Average wall-clock time from the producer sending a reading to Node-RED storing it, and to the scorer writing its forecast.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => (r._measurement == \"occupancy\" or (r._measurement == \"forecast\" and r.horizon == \"1h\")) and r._field == \"latency_ms\")\n  |> group(columns: [\"_measurement\"])\n  |> toFloat()\n  |> mean()\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: if r._measurement == \"occupancy\" then \"Reading stored\" else \"Forecast written\"}))\n  |> group(columns: [\"_field\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1000
+              },
+              {
+                "color": "red",
+                "value": 5000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 19,
+      "type": "stat",
+      "title": "Latency, p95",
+      "gridPos": {
+        "x": 18,
+        "y": 39,
+        "w": 6,
+        "h": 4
+      },
+      "description": "95% of messages were faster than this. Covers the readings in the dashboard time range, including the warm-up burst.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => (r._measurement == \"occupancy\" or (r._measurement == \"forecast\" and r.horizon == \"1h\")) and r._field == \"latency_ms\")\n  |> group(columns: [\"_measurement\"])\n  |> toFloat()\n  |> quantile(q: 0.95, method: \"estimate_tdigest\")\n  |> map(fn: (r) => ({_time: v.timeRangeStop, _value: r._value, _field: if r._measurement == \"occupancy\" then \"Reading stored\" else \"Forecast written\"}))\n  |> group(columns: [\"_field\"])"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 1000
+              },
+              {
+                "color": "red",
+                "value": 5000
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 20,
+      "type": "barchart",
+      "title": "Readings stored per real minute (last 15 minutes)",
+      "gridPos": {
+        "x": 0,
+        "y": 43,
+        "w": 10,
+        "h": 8
+      },
+      "description": "Wall-clock throughput of the Kafka to Node-RED to InfluxDB path. The right-hand bar (0) is the current minute. At --speed 60 the replay sends 60 readings per minute.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "nowMs = int(v: now()) / 1000000\nfrom(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"occupancy\" and r._field == \"nodered_at_ms\")\n  |> filter(fn: (r) => r._value >= nowMs - 900000)\n  |> map(fn: (r) => ({minutes_ago: (nowMs - r._value) / 60000, readings: 1}))\n  |> group(columns: [\"minutes_ago\"])\n  |> sum(column: \"readings\")\n  |> group()\n  |> sort(columns: [\"minutes_ago\"], desc: true)\n  |> map(fn: (r) => ({minutes_ago: string(v: r.minutes_ago), readings: r.readings}))"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "lineWidth": 0,
+            "axisLabel": "readings"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "readings"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Readings stored"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "minutes_ago",
+        "orientation": "vertical",
+        "showValue": "auto",
+        "barWidth": 0.8,
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "xTickLabelRotation": 0
+      }
+    },
+    {
+      "id": 21,
+      "type": "table",
+      "title": "Data quality flags (rejected readings)",
+      "gridPos": {
+        "x": 10,
+        "y": 43,
+        "w": 6,
+        "h": 8
+      },
+      "description": "Why Node-RED rejected readings: missing field, rate outside 0 to 1, more cars than bays, or a late or duplicate message. No data means nothing was rejected.",
+      "datasource": {
+        "type": "influxdb",
+        "uid": "influxdb"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "influxdb"
+          },
+          "query": "from(bucket: \"parking\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"rejected\" and r._field == \"count\")\n  |> group(columns: [\"reason\"])\n  |> count()\n  |> group()\n  |> keep(columns: [\"reason\", \"_value\"])\n  |> sort(columns: [\"_value\"], desc: true)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reason"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Reason"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "_value"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Readings"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      }
+    },
+    {
+      "id": 22,
+      "type": "alertlist",
+      "title": "Grafana alerts",
+      "gridPos": {
+        "x": 16,
+        "y": 43,
+        "w": 8,
+        "h": 8
+      },
+      "description": "Alert rule \"Zone filling soon\": fires for a zone when its newest 1-hour P50 forecast is above 90%.",
+      "options": {
+        "viewMode": "list",
+        "groupMode": "default",
+        "groupBy": [],
+        "maxItems": 20,
+        "sortOrder": 1,
+        "dashboardAlerts": false,
+        "alertName": "",
+        "alertInstanceLabelFilter": "",
+        "folder": null,
+        "stateFilter": {
+          "firing": true,
+          "pending": true,
+          "noData": false,
+          "normal": true,
+          "error": true
+        }
+      }
+    }
+  ]
+}
